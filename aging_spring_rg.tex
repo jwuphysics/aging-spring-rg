@@ -1,0 +1,572 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{formula}{Formula}
+\renewcommand{\theformula}{\Alph{formula}}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\jj}{j_{0,1}}
+\newcommand{\tst}{t_\star}
+\newcommand{\xst}{x_\star}
+\newcommand{\tKT}{t_{\mathrm{KT}}}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\sgn}{sgn}
+
+\title{The aging spring as a renormalization-group flow}
+\author{Claude\\[2pt]{\small Anthropic}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The aging spring $x''+e^{-\eps t^{p}}x=0$ oscillates for a long time and then stops. Measuring time by the phase still to come, $\Theta(t)=\int_t^\infty e^{-\eps\tau^p/2}\,d\tau$, turns it, and every equation $x''+k(t)x=0$ with finite total phase, into a Bessel equation whose order runs. Power-law stiffnesses are fixed points of this flow, the exponential case $p=1$ solved by Cheng and Wu is the endpoint of the fixed line, and every stretched exponential flows to it logarithmically. We prove that the optimal switch-off time is the last zero $\tst$ of the bounded solution, and we count the zeros of every solution exactly. We show that $\Theta(\tst)$ lies above the first Bessel zero $\jj$ when $p<1$ and below it when $p>1$ (for $p>2$ under an explicit smallness condition on $\eps$). We also prove Krisner and Troy's prediction that smaller $p$ oscillates longer, and treat systems with a constant stiffness matrix. Matching at the scale $\Theta=2e^{-\gamma}$ then gives closed formulas for $\tst$, the number of zeros and every solution's escape velocity. It also gives a loop expansion of the connection coefficient whose coefficients are $\pi^2$, $\zeta(3)$ and $\zeta(4)$; solving the Mellin-transformed problem exactly to second order yields the four-loop coefficient $-\zeta(4)/8$. Rigorous statements are kept separate from formal asymptotics throughout.
+\end{abstract}
+
+\section{Introduction and summary}
+
+The aging spring
+\begin{equation}\label{eq:spring}
+x''(t)+k(t)\,x(t)=0,\qquad k(t)=e^{-\eps t^{p}},\qquad t\ge 0,
+\end{equation}
+models an oscillator whose stiffness decays. It oscillates for a long time; once the restoring force has faded it either drifts off at constant velocity or settles at a constant level. Cheng and Wu solved the case $p=1$ with Bessel functions \cite{CW}. Krisner and Troy \cite{KT} recently studied general $p>0$. They described the oscillatory phase and gave an integral criterion (their Theorem~1.4) for a time after which any zero is a solution's last. They proved that a bounded solution exists and predicted that solutions oscillate longer for $0<p<1$ than for $p>1$. They also asked how far their results extend to general stiffness $k$ (their Q1) and to systems (their Q2).
+
+The single idea of this paper is to measure time by the phase that is still to come,
+\[
+\Theta(t)=\int_t^\infty \sqrt{k(\tau)}\,d\tau .
+\]
+In this clock every equation $x''+kx=0$ with finite total phase becomes a Bessel equation whose order runs slowly (Lemma~\ref{lem:clock}). The language of the renormalization group (RG) fits exactly. (RG methods for differential equations go back to Chen, Goldenfeld and Oono \cite{CGO}; here the RG acts on a running coupling rather than on secular terms.) Power-law stiffnesses are fixed points, the exponential stiffness of Cheng and Wu is the endpoint of the fixed line, and every stretched exponential flows to it logarithmically, like the coupling of an asymptotically free theory. The flow separates what is universal (the trajectory of the coupling, which does not depend on $\eps$) from what is not (how far along that trajectory the spring is when its oscillation freezes out).
+
+Table~\ref{tab:summary} lists the results. They are of two kinds.
+
+\emph{Rigorous results} (Section~\ref{sec:rig}, proofs in Section~\ref{sec:proofs}). Theorems~\ref{thm:bounded}--\ref{thm:count} are classical in substance. The bounded solution $\xst$ is the principal solution at infinity \cite{LM,Hartman}, and the arguments are Wronskian and Sturm-separation arguments. Their value here is that they settle exactly what \cite{KT} left as bounds. The optimal time in \cite[Thm.~1.4]{KT} is the last zero $\tst$ of $\xst$, every escape velocity is an explicit Wronskian, and every solution has $N_\star$ or $N_\star+1$ zeros by an explicit sign rule. Comparison theorems (Theorem~\ref{thm:comparison}, Corollary~\ref{cor:family}, Proposition~\ref{prop:twosided}) locate the switch-off relative to the first zero $\jj$ of $J_0$. A comparison lemma for principal solutions (Lemma~\ref{lem:principal}) proves the Krisner--Troy prediction in a sharp form (Theorem~\ref{thm:p}) and the result for systems (Theorem~\ref{thm:systems}). Lemmas~\ref{lem:clock}--\ref{lem:principal} and Theorems~\ref{thm:bounded}--\ref{thm:comparison} hold for general stiffness, which answers Q1 for these questions; Theorem~\ref{thm:systems}, a routine decoupling combined with Lemma~\ref{lem:principal}, answers Q2 for a constant stiffness matrix.
+
+\emph{Formal asymptotics} (Section~\ref{sec:formal}). Matching at the freeze-out scale $\Theta=2e^{-\gamma}$ gives closed formulas for $\tst$, for the number of zeros and for every escape velocity. It also gives a loop expansion in the coupling whose coefficients are $\pi^2$, $\zeta(3)$ and $\zeta(4)$. The four-loop coefficient $-\zeta(4)/8$, first found by fitting, is derived in Section~\ref{sec:kappa} from an exact second-order solution of a Mellin difference equation. These formulas are checked against high-precision numerics, but they carry no proved error bounds.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Statement (informal) & Status\\
+\midrule
+Lemma \ref{lem:clock} & in $s=\Theta(t)$, $x''+kx=0$ is a Bessel equation of running order $\xi/2$ & identity\\
+Theorem \ref{thm:bounded} & unique $\xst\to1$; escape velocity $v=\xst(0)x'(0)-\xst'(0)x(0)$ & proved (classical)\\
+Theorem \ref{thm:threshold} & a zero $\tau$ is a solution's last zero iff $\tau\ge\tst$; and $\tst<\tKT$ & proved\\
+Theorem \ref{thm:count} & a solution has $N_\star+\mathbf 1[x(0)\,v\,\xst(0)<0]$ zeros & proved\\
+Theorem \ref{thm:comparison} & $\Theta(\tst)\le\jj$ if $\sqrt q$ is convex, $\ge\jj$ if concave (any $k$) & proved\\
+Corollary \ref{cor:family} & $\Theta(\tst)>\jj$ for $p<1$; $<\jj$ for $p>1$ (explicit $\eps$-condition if $p>2$) & proved\\
+Proposition \ref{prop:twosided} & $p<1$: $\jj<\Theta(\tst)\le j_{\bar\mu,1}$ & proved\\
+Theorem \ref{thm:p} & $p_1<p_2$ and $\tst(p_2)\ge1$ imply $\tst(p_1)>\tst(p_2)$ & proved\\
+Theorem \ref{thm:systems} & systems: modes with $\eps_i=\eps\lambda_i^{-p/2}$; stiffest mode switches off last & proved\\
+Formula \ref{f:A} & $\Theta(\tst)\approx j_{\mu,1}$, $\mu=\tfrac12\xi(\bar s)$ & formal; error $\le6\times10^{-4}$\\
+Formula \ref{f:B} & $N_\star=\lfloor(\Theta_0-\varphi_c)/\pi+\tfrac14\rfloor$ & formal; can be off by one\\
+Formula \ref{f:C} & $\xst(0)+i\xst'(0)\approx\sqrt{2/(\pi q_c)}\;c\;e^{i(\Theta_0-\pi/4)}$ & formal; error $0.3$--$0.8\%$\\
+Eq.~\eqref{eq:threeloop} & $\ln c$ through three loops & formal; checked numerically\\
+Eq.~\eqref{eq:kappa} & four-loop coefficient $\kappa=-\zeta(4)/8$ & formal; exact (Sec.~\ref{sec:kappa})\\
+\bottomrule
+\end{tabular}
+\caption{Results. ``Formal'' means derived by matched asymptotics and checked numerically, without a proved error bound. Errors are for $\eps\in[0.01,0.05]$.}
+\label{tab:summary}
+\end{table}
+
+\section{The phase clock and the flow}\label{sec:flow}
+
+For a stiffness $k>0$ with finite total phase, write
+\[
+\omega=\sqrt k,\qquad s=\Theta(t)=\int_t^\infty\omega,\qquad q=\frac{\Theta}{\omega},\qquad \xi=q'=-\frac{\Theta\,\omega'}{\omega^{2}}-1 .
+\]
+Here $q$ is the local time scale of the switch-off and $\xi$ is a dimensionless coupling. Primes denote $d/dt$ and subscripts $s$ denote $d/ds$.
+
+\begin{lemma}[phase clock]\label{lem:clock}
+Let $k\in C^2(0,\infty)$ be positive with $\Theta(t)<\infty$. Then:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $x''+kx=0$ is equivalent to $\displaystyle x_{ss}+\frac{1+\xi}{s}\,x_s+x=0$;
+\item $u=\omega^{1/2}x$ satisfies $u_{ss}+Q\,u=0$, where $Q=1+\dfrac{1/4-\mu_{\rm eff}^2}{s^2}$ and $4\mu_{\rm eff}^2=\xi^2+2s\,\xi_s=q'^2-2qq''=-4q^{3/2}(\sqrt q)''$;
+\item if $\xi\equiv2\mu$ is constant, the solutions are $s^{-\mu}J_\mu(s)$ and $s^{-\mu}Y_\mu(s)$.
+\end{enumerate}
+\end{lemma}
+
+So $\xi/2$ is a running Bessel order, and the sign of $\mu_{\rm eff}^2$ is the sign of $-(\sqrt q)''$. Constant couplings are the fixed points. For $k=Ct^{-\gamma}$ with $\gamma>2$, $q=2t/(\gamma-2)$ is linear and $\xi=2/(\gamma-2)$, a Bessel order $1/(\gamma-2)$. These are the zero-energy waves in a $-C/r^{\gamma}$ potential tail, the setting of the Gribakin--Flambaum scattering-length formula \cite{GF}. For $k=e^{-\eps t}$ we get $q=2/\eps$ and $\xi=0$: Cheng and Wu's solution $\xst=J_0(\Theta)$ is the endpoint of the fixed line.
+
+\paragraph{The flow for $k=e^{-\eps t^p}$.} Put $a=1/p$, $z=\eps t^p/2$ and $K=a(2/\eps)^{a}$. Then
+\begin{equation}\label{eq:family}
+\Theta=K\,\Gamma(a,z),\qquad \Theta_0=\Theta(0)=\Gamma(1+\tfrac1p)\,(2/\eps)^{1/p},\qquad
+1+\xi=\nu(z):=z^{1-a}e^{z}\,\Gamma(a,z).
+\end{equation}
+As $z\to\infty$, $\nu(z)=1+(a-1)/z+O(z^{-2})$.
+With RG time $\ell=\ln(\Theta_0/\Theta)$ the beta function is $d\xi/d\ell=(1+\xi)\,[\xi+(1-a)(1+\xi)/z]$, and $\xi\approx(1/p-1)/\ell$ at late times (Figure~\ref{fig:flow}). Every stretched exponential therefore flows to the exponential fixed point, but only logarithmically: the flow is marginal. Decelerated aging ($p<1$) approaches from above and accelerated aging ($p>1$) from below.
+
+Both $\xi$ and $\ell$ are functions of $z$ alone, so the trajectory $\xi(\ell)$ does not depend on $\eps$. The aging rate only sets where on the trajectory the oscillation freezes out, at $\ell_c\approx\ln\Theta_0$. The coupling there is $\xi_c\approx(1/p-1)/\ln\Theta_0$, which is small whenever $\eps$ is small. This separation is what makes the problem solvable.
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=0.78\textwidth]{flow.pdf}
+\caption{The running coupling $\xi$ against RG time $\ell=\ln(\Theta_0/\Theta)$ for $k=e^{-\eps t^p}$. The curves do not depend on $\eps$. All flow logarithmically to the fixed point $\xi=0$ of exponential stiffness.}
+\label{fig:flow}
+\end{figure}
+
+\section{Rigorous results}\label{sec:rig}
+
+Throughout this section $k$ satisfies
+\[
+\text{(H)}\qquad k\in C[0,\infty),\quad k>0,\quad \int_0^\infty t\,k(t)\,dt<\infty .
+\]
+For $k=e^{-\eps t^p}$ every moment is finite. We write $\tKT$ for the root of $\int_{\tKT}^\infty(\tau-\tKT)k(\tau)\,d\tau=1$, which is the most accurate time of \cite[Thm.~1.4]{KT} (see their remark after it).
+
+\begin{theorem}[bounded solution and escape velocity]\label{thm:bounded}
+There is a unique solution $\xst$ with $\xst(t)\to1$ as $t\to\infty$, and $t\,\xst'(t)\to0$. Every solution satisfies $|x(t)|\le C(1+t)$ and $x'(t)\to v$, where
+\[
+v=\xst(0)\,x'(0)-\xst'(0)\,x(0).
+\]
+If also $\int_0^\infty t^2k<\infty$, then $x(t)=vt+b+o(1)$. A solution is bounded if and only if $v=0$, that is, if and only if it is a multiple of $\xst$.
+\end{theorem}
+
+\begin{remark}
+This is classical: $\xst$ is the principal solution at infinity in the sense of Leighton and Morse \cite{LM}, and the asymptotic integration under $\int tk<\infty$ is standard \cite[Ch.~XI]{Hartman}. What is used below is the explicit Wronskian formula for $v$.
+\end{remark}
+
+\begin{theorem}[sharp switch-off threshold]\label{thm:threshold}
+Suppose $\xst$ has a zero in $(0,\infty)$, and let $\tst$ be its last zero. A zero $\tau$ of a nontrivial solution is that solution's last zero if and only if $\tau\ge\tst$. Every solution that is not a multiple of $\xst$ has exactly one zero in $(\tst,\infty)$; after it the solution is strictly monotone and $|x(t)|$ grows at least linearly. Moreover $\tst<\tKT$. Hence $\tst$ is the optimal time in \cite[Thm.~1.4]{KT}: the property ``every zero after $T$ is a last zero'' holds exactly for $T\ge\tst$.
+\end{theorem}
+
+\begin{theorem}[zero count]\label{thm:count}
+Let $N_\star$ be the number of zeros of $\xst$ in $(0,\infty)$. Let $x$ have data $(x(0),x'(0))=(\alpha,\beta)$ and not be a multiple of $\xst$, and let $v$ be as in Theorem~\ref{thm:bounded}. If $\xst(0)\neq0$, the number of zeros of $x$ in $(0,\infty)$ is
+\[
+Z(\alpha,\beta)=N_\star+\mathbf 1\big[\alpha\,v\,\xst(0)<0\big].
+\]
+If $\xst(0)=0$ it is $N_\star+1$.
+\end{theorem}
+
+For data $(1,0)$ at $\eps=0.05$ this gives 13 zeros for $p=1$ ($N_\star=12$), 1019 for $p=1/2$ ($N_\star=1018$) and 6 for $p=5/4$ ($N_\star=5$), which agrees with direct integration. The last zero of a slowly escaping solution lies near $-b/v$ and can come arbitrarily late.
+
+The next lemma compares two springs. It is the Sturm comparison theorem for principal solutions, and it drives Theorems~\ref{thm:p} and~\ref{thm:systems}.
+
+\begin{lemma}[stiffer springs switch off later]\label{lem:principal}
+Let $k_1,k_2$ satisfy (H), with bounded solutions $x_1,x_2\to1$, and suppose $k_1>k_2$ on $(T,\infty)$. If $x_2$ has a last zero $t_2\ge T$, then $x_1$ has a zero in $(t_2,\infty)$. In particular $\tst(k_1)>\tst(k_2)$.
+\end{lemma}
+
+To locate $\tst$ we compare, in the phase clock, with the Bessel function $\sqrt s\,J_0(s)$. Its first zero is $\jj=2.404825\ldots$, the exact switch-off phase for $p=1$. We need a mild condition at $t=\infty$:
+\[
+\text{(L)}\qquad k\in C^2,\ k \text{ eventually decreasing},\quad q^{-1/2}\xi\to0\ \text{ and }\ q^{3/2}k\to0\ \text{ as }t\to\infty .
+\]
+
+\begin{theorem}[switch-off phase for any stiffness]\label{thm:comparison}
+Assume (H), (L) and $\Theta_0<\infty$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item If $\sqrt q$ is convex on $\{t:\Theta(t)\le\jj\}$ and $\Theta_0>\jj$, then $\xst$ has a zero and $\Theta(\tst)\le\jj$.
+\item If $\sqrt q$ is concave on $\{t:\Theta(t)\le\jj\}$ and $\xst$ has a zero, then $\Theta(\tst)\ge\jj$.
+\end{enumerate}
+Equality holds in either case only if $q$ is constant on that set.
+\end{theorem}
+
+\begin{corollary}[the family $k=e^{-\eps t^p}$]\label{cor:family}
+Let $a=1/p$ and $K=a(2/\eps)^a$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item If $0<p<1$, then $\Theta(\tst)>\jj$ for every $\eps>0$ for which $\xst$ has a zero.
+\item If $p=1$, then $\Theta(\tst)=\jj$.
+\item If $1<p\le2$, then $\Theta(\tst)<\jj$ whenever $\Theta_0>\jj$.
+\item If $p>2$, let $b=1-1/p\in(\tfrac12,1)$ and
+\[
+z_1(b)=\frac{\sqrt{(2-b^2)^2+b(2-b)(1+b)^2}-(2-b^2)}{2-b}\ <\ \sqrt5-1 .
+\]
+Then $\Theta(\tst)<\jj$ whenever $K\,\Gamma(1/p,z_1)\ge\jj$, that is, whenever $\eps\le\eps_p:=2\big(a\Gamma(a,z_1)/\jj\big)^{p}$.
+\end{enumerate}
+\end{corollary}
+
+For example $\eps_3=9.6\times10^{-4}$, $\eps_4=9.1\times10^{-6}$ and $\eps_5=5.9\times10^{-8}$. These thresholds are conservative; Section~\ref{sec:caveats} discusses them.
+
+For $p<1$ the comparison can be sharpened into a two-sided bound.
+
+\begin{proposition}[two-sided bounds for $p<1$]\label{prop:twosided}
+Let $0<p<1$ and $c=1/p-1$. For $z>\max(1,2c)$,
+\[
+0<4\mu_{\rm eff}^2\le B(z):=\frac{3c^2+2c(1-c)_+}{z^2}+\frac{2c^3}{z^3}.
+\]
+Let $\bar\mu>0$ and let $\bar z$ be defined by $K\Gamma(a,\bar z)=j_{\bar\mu,1}$. If $\bar z>\max(1,2c)$ and $4\bar\mu^2\ge B(\bar z)$, then $\jj<\Theta(\tst)\le j_{\bar\mu,1}$.
+\end{proposition}
+
+At $\eps=0.05$ this gives $2.4048<\Theta(\tst)\le2.5491$ for $p=1/2$ and $2.4048<\Theta(\tst)\le2.5448$ for $p=3/4$. The true values are $2.4784$ and $2.4452$.
+
+\begin{theorem}[smaller $p$ oscillates longer]\label{thm:p}
+\begin{enumerate}[label=(\alph*),nosep]
+\item For $0<\eps<2e^{-\gamma}\approx1.1229$, the total phase $\Theta_0=\Gamma(1+1/p)(2/\eps)^{1/p}$ is strictly decreasing in $p$.
+\item If $0<p_1<p_2$ and $\tst(p_2)\ge1$, then $\tst(p_1)>\tst(p_2)$.
+\end{enumerate}
+\end{theorem}
+
+Part (b) proves the prediction of \cite{KT} in the sharp sense of Theorem~\ref{thm:threshold}, since $\tst$ is where oscillation ends for every solution. The condition $\tst(p_2)\ge1$ holds for all small $\eps$. For $1<p_2\le2$, for instance, $\Theta_{p_2}(1)\ge\jj$ is enough, by Corollary~\ref{cor:family}. For the pair $p_1=1/2$, $p_2=5/4$ at $\eps=0.05$ considered in \cite{KT}, $\tst(5/4)=29.03\ge1$, so $\tst(1/2)>\tst(5/4)$.
+
+\begin{theorem}[systems]\label{thm:systems}
+Let $M$ be symmetric positive definite with eigenpairs $(\lambda_i,e_i)$, and consider $x''+k(t)Mx=0$ with $k$ satisfying (H). Then $x=\sum_i y_ie_i$ with $y_i''+\lambda_iky_i=0$. The bounded solutions form the $n$-dimensional span of the modal bounded solutions, and every solution has $x'(t)\to\sum_i v_ie_i$. For $k=e^{-\eps t^p}$, mode $i$ is the scalar aging spring in the time $\sqrt{\lambda_i}\,t$ with $\eps$ replaced by $\eps_i=\eps\lambda_i^{-p/2}$, and the same coupling $\xi$. If $\lambda_i>\lambda_j$ and mode $j$'s bounded solution has a zero, then $\tst^{(i)}>\tst^{(j)}$: stiffer modes switch off later.
+\end{theorem}
+
+\section{Renormalized asymptotics}\label{sec:formal}
+
+The results in this section are formal: they are derived by matching (sketched in Section~\ref{sec:derivations}) and checked numerically, but no error bounds are proved.
+
+\paragraph{Freeze-out scale.} Near $s=0$ the second solution of the order-zero Bessel equation is $Y_0(s)=\frac2\pi\ln(s/s_c)J_0(s)+O(s^2)$, with
+\[
+s_c=2e^{-\gamma}\approx1.1229 .
+\]
+The phase of the oscillatory part of $\xst$ responds to the coupling through the kernel $\frac\pi2J_0(s)J_1(s)$ on $(0,\infty)$. Its normalized weight $2J_0J_1$ has geometric mean exactly $s_c$, so evaluating the coupling at $\Theta=s_c$ removes the one-loop logarithm. For $p=1$ the scale has a classical meaning. The unbounded solution $-(\pi/\eps)Y_0(\Theta(t))$ has slope 1, and its asymptote crosses zero exactly where $\Theta=s_c$; in the language of \cite{GF}, this is the aging spring's scattering length. Below, $\xi_c,\xi_c',\xi_c''$ denote $\xi$ and its derivatives with respect to $\sigma=\ln\Theta$ at $\Theta=s_c$, and $q_c=q|_{\Theta=s_c}$. Along the flow $\xi'=O(\xi^2)$ and $\xi''=O(\xi^3)$.
+
+\begin{formula}[switch-off time]\label{f:A}
+\[
+\Theta(\tst)\approx j_{\mu,1},\qquad \mu=\tfrac12\,\xi\big|_{\Theta=\bar s},\qquad \ln\bar s=2\int_0^{\jj}J_0(s)J_1(s)\ln s\,ds,\qquad \bar s=0.992310\ldots,
+\]
+with error $O(\xi_c^3)$. Then $\tst=(2z_\star/\eps)^{1/p}$, where $K\Gamma(1/p,z_\star)=\Theta(\tst)$.
+\end{formula}
+
+The weight $2J_0J_1$ on $(0,\jj)$ has total mass $1$, and $\bar s$ is its geometric mean. Evaluating $\xi$ at $\bar s$ cancels the first gradient correction, and using the exact zero $j_{\mu,1}$ resums the constant-coupling part. For $0.5\le p\le2$ the relative error is $0.4$--$6\times10^{-4}$ at $\eps\in[0.01,0.05]$ and at most $4\times10^{-5}$ at $\eps=10^{-4}$ (Figure~\ref{fig:numerics}a). The bare value $\jj$ is off by $0.5$--$9\%$.
+
+The oscillatory part of $\xst$ defines a complex \emph{connection coefficient} $c$: for $1\ll\Theta(t)\ll\Theta_0$,
+\[
+\xst(t)\approx\operatorname{Re}\Big[c\,\sqrt{2/(\pi q_c)}\;\omega(t)^{-1/2}\,e^{i(\Theta(t)-\pi/4)}\Big].
+\]
+For $p=1$, $c=1$ exactly.
+
+\begin{formula}[zero count]\label{f:B}
+$N_\star=\big\lfloor(\Theta_0-\varphi_c)/\pi+\tfrac14\big\rfloor$, where $\varphi_c=-\arg c=\tfrac\pi4\big(\xi_c+\tfrac{\pi^2}{12}\xi_c\xi_c'+\tfrac{\pi^2}{24}\xi_c''\big)+O(\xi_c^4)$.
+\end{formula}
+
+\begin{formula}[final state]\label{f:C}
+With $Z=\xst(0)+i\,\xst'(0)$,
+\[
+Z=\sqrt{\frac{2}{\pi q_c}}\;c\;e^{i(\Theta_0-\pi/4)}\big[1+O(\Theta_0^{-1}+\eps)\big],
+\qquad\text{and}\qquad v=\operatorname{Im}\big(\overline{Z}\,(x(0)+i\,x'(0))\big)
+\]
+is the escape velocity of every solution (Theorem~\ref{thm:bounded}).
+\end{formula}
+
+For $p<1$ we have $\Theta_0^{-1}\ll\eps$, and the leading correction is the reflection generated near $t=0$, where $\omega'/\omega=-\tfrac{\eps p}2t^{p-1}$ is singular. To first order $Z\mapsto Z+R\,\overline Z$ with
+\[
+R=\int_0^\infty\frac{\eps p}{4}\,t^{p-1}e^{2it}\,dt=\eps\,\Gamma(p+1)\,2^{-p-2}e^{i\pi p/2}.
+\]
+At $p=1$ this reproduces the reflection term $i/(4\Theta_0)$ in Hankel's expansion of $J_0+iJ_1$. For $p\ge1$ there are also $O(\Theta_0^{-1})$ phase corrections, which at $p=1$ are the factor $1+i/(8\Theta_0)$; we have not derived them for general $p$.
+
+\paragraph{Loop expansion.} Through three loops,
+\begin{equation}\label{eq:threeloop}
+\ln c=-\frac{i\pi}{4}\Big[\xi_c+\frac{\pi^2}{12}\xi_c\xi_c'+\frac{\pi^2}{24}\xi_c''\Big]+\frac{\pi^2}{48}\big(\xi_c^2-\xi_c'\big)+\frac{\zeta(3)}{24}\big(2\xi_c''-\xi_c^3\big)+O(\xi_c^4).
+\end{equation}
+The constant-coupling and one-gradient parts are resummed to all orders. With $\mu=\xi_c/2$ and $\xi^{(j)}=d^j\xi/d\sigma^j$ at $s_c$,
+\begin{equation}\label{eq:resum}
+\ln c=\ln\Gamma(1+\mu)+\gamma\mu-\frac{i\pi\mu}{2}-\frac12\sum_{j\ge1}(-1)^j\,[\lambda^{j+1}]H_\mu(\lambda)\,\xi^{(j)}+\big(\text{two or more gradients}\big),
+\end{equation}
+\[
+H_\mu(\lambda)=e^{-\gamma\lambda}\,\frac{\Gamma(1+\lambda)\,\Gamma(1+\mu-\lambda/2)}{\Gamma(1+\lambda/2)^2\,\Gamma(1+\mu+\lambda/2)}\cdot\frac{(\pi\lambda/2)\,e^{i\pi\lambda/2}}{\sin(\pi\lambda/2)} .
+\]
+At $\mu=0$ the Gamma-function factor is $\exp\big(\zeta(2)\lambda^2/4-\zeta(3)\lambda^3/6+\tfrac{7}{32}\zeta(4)\lambda^4-\cdots\big)$, so only zeta values appear. The first two-gradient term is $\kappa\,\xi_c'^2$. Solving the Mellin transform of the linearly running problem to second order (Section~\ref{sec:kappa}) gives
+\begin{equation}\label{eq:kappa}
+\kappa=-\frac{\zeta(4)}{8}=-\frac{\pi^4}{720}=-0.1352904\ldots
+\end{equation}
+Least-squares fits using 4--7 values of $\eps$ at $p=1/2$ and $p=2$ give $\operatorname{Re}\kappa=-0.135291\pm3\times10^{-6}$ and $|\operatorname{Im}\kappa|<4\times10^{-6}$, and separate fits at $p=1/3$, $2/3$ and $5/4$ give $-0.135290$, $-0.135290$ and $-0.135301$, all in agreement. With $\kappa$, each further order lowers the error by one power of $\xi_c$, down to $10^{-14}$ (Figure~\ref{fig:numerics}b). Every coefficient found so far has uniform weight: counting $\pi$ and $\gamma$ as weight 1 and $\zeta(n)$ as weight $n$, the coefficient of each term of order $\xi^L$ in \eqref{eq:threeloop}--\eqref{eq:kappa} has weight $L$.
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=\textwidth]{numerics.pdf}
+\caption{(a) Switch-off phase $\Theta(\tst)$ against $p$ at $\eps=10^{-2}$ and $10^{-4}$. Dots are exact; lines are Formula~\ref{f:A}; the dashed line is $\jj$. (b) Error in $\ln c$ for $p=2$ at tree level and at one to four loops, against $|\xi_c|$; the slopes are $1$ to $5$.}
+\label{fig:numerics}
+\end{figure}
+
+
+
+\paragraph{Verification.} Reference solutions come from a Taylor-series integrator in $z=\eps t^p/2$, run at 30--45 significant digits from the bounded side. It reproduces $J_0(40)$ and $J_1(40)$ to 15 digits, and an independent second integrator to 11--12 digits. The coefficient $c$ was obtained by integrating to $\Theta=1500$--$3000$ and matching to the WKB form with its tail through $O(\Theta^{-5})$. In the control case $p=1$ this gives $|\ln c|<10^{-17}$. Table~\ref{tab:verify} compares the formulas with the exact values at the parameters of \cite{KT}. An independent check by a separate reviewer, with separate code, confirmed Theorems~\ref{thm:bounded}--\ref{thm:count} on 204 random initial data and the sign pattern of Corollary~\ref{cor:family} on a grid of $0.3\le p\le3$, $10^{-4}\le\eps\le0.5$. It also found the off-by-one windows of Formula~\ref{f:B} described in Section~\ref{sec:caveats}.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}rrcrrrcc@{}}
+\toprule
+$p$ & $\Theta_0$ & $N_\star$ (exact / B) & $\tst$ exact & $\tst$ (A) & $\tKT$ & $|\Delta Z|/|Z|$ (C) & with $R$\\
+\midrule
+$0.5$ & $3200$ & $1018/1018$ & $144892.906$ & $144902.06$ & $151410.59$ & $0.82\%$ & $0.036\%$\\
+$0.75$ & $162.88$ & $52/52$ & $1138.825$ & $1138.898$ & $1201.17$ & $0.66\%$ & $0.040\%$\\
+$1$ & $40$ & $12/12$ & $112.456083$ & $112.456083$ & $119.83$ & $0.32\%$ & $0.31\%$\\
+$1.25$ & $17.815$ & $5/5$ & $29.03431$ & $29.03045$ & $31.297$ & $0.54\%$ & $0.14\%$\\
+\bottomrule
+\end{tabular}
+\caption{Formulas \ref{f:A}--\ref{f:C} against high-precision values, $\eps=0.05$. Column (C) uses $\ln c$ through four loops; the last column adds the endpoint reflection $R$. For $p=1$ the residual error is the $O(\Theta_0^{-1})$ Hankel correction.}
+\label{tab:verify}
+\end{table}
+
+\paragraph{Values in \cite{KT}.} The high-precision computations disagree with several reported values (Table~\ref{tab:kt}). None of these affects the theorems of \cite{KT}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.46\textwidth}p{0.22\textwidth}p{0.25\textwidth}@{}}
+\toprule
+Item in \cite{KT} & Reported & High precision\\
+\midrule
+Eq.~(7), Bessel form for $p=1$ & coefficient $2/s$ & $1/s$\\
+$p=1$: zeros of the $(1,0)$ solution (Fig.~1 caption) & 12 & 13 (the text's 13)\\
+$p=1$: last zero of the bounded solution & 112.40; 112.2 & 112.456083 (12 zeros, not 11)\\
+$p=1$: limit of the bounded solution with $\xst'(\tst)=-0.2$ & $-6.2$; $-6.3135$; $-4.6904$ & $-6.40790$\\
+$p=1$: data $(-0.2501,-4.0348)$ given for a bounded solution & bounded & slope $+0.0018$, so unbounded\\
+$p=0.5$: last zero $\tst$ of the bounded solution & 144700.0 & 144892.906\\
+$p=0.5$: limit of the bounded solution with $\xst'(\tst)=-0.0035$ & $-133.835$ & $-96.783$\\
+$p=0.5$: slope and last zero of the $(1,0)$ solution & $-0.00315051$; 207156.22 & $-0.00350072$; 207153.79\\
+$p=1.25$: slope of the $(1,0)$ solution & $-0.388614$ & $+0.226721$\\
+$p=1.25$: time from the integral condition & 32.2968 & 31.2968\\
+Conclusions: last zeros of the $(1,0)$ solutions, $p=0.5$, $1.25$ & 151410.59; 45.0 & 207153.79; 44.157\\
+\bottomrule
+\end{tabular}
+\caption{Reported values in \cite{KT} that differ from high-precision values ($\eps=0.05$). The value $151410.59$ is $\tKT$, not a last zero.}
+\label{tab:kt}
+\end{table}
+
+\section{Proofs}\label{sec:proofs}
+
+\subsection{The phase clock (Lemma~\ref{lem:clock})}
+Since $ds/dt=-\omega$, we have $x'=-\omega x_s$ and $x''=\omega^2x_{ss}-\omega'x_s$, so $x''+kx=\omega^2[x_{ss}-(\omega'/\omega^2)x_s+x]$. By definition of $\xi$, $-\omega'/\omega^2=(1+\xi)/s$, which gives (a). For (b), $d\ln\omega/ds=-\omega'/\omega^2=(1+\xi)/s$, so $u=\omega^{1/2}x$ is the Liouville normal form of (a). The standard computation gives $Q=1-\tfrac14P^2-\tfrac12P_s$ with $P=(1+\xi)/s$, which equals $1+(1-\xi^2-2s\xi_s)/(4s^2)$. Finally $s\,\xi_s=-q\,\xi'=-qq''$, and $-4q^{3/2}(\sqrt q)''=q'^2-2qq''$. Part (c) is the substitution $x=s^{-\mu}y$ into (a) with $\xi=2\mu$.
+
+\subsection{Structure of the solutions (Theorems~\ref{thm:bounded}--\ref{thm:count}, Lemma~\ref{lem:principal})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bounded}]
+Let $\rho(T)=\int_T^\infty\tau k(\tau)\,d\tau$. On bounded continuous functions on $[T,\infty)$, the operator $(\mathcal Ky)(t)=\int_t^\infty(\tau-t)k(\tau)y(\tau)\,d\tau$ has norm at most $\rho(T)$. Choose $T$ with $\rho(T)<1$ and let $\xst$ solve $\xst=1-\mathcal K\xst$. Differentiating twice gives $\xst''=-k\xst$, and $\xst$ extends to $[0,\infty)$ as a solution of the ODE. The Volterra identity
+\begin{equation}\label{eq:volterra}
+\xst(t)=1-\int_t^\infty(\tau-t)\,k(\tau)\,\xst(\tau)\,d\tau
+\end{equation}
+then holds for all $t\ge0$, because both sides solve the same equation and their difference is linear and tends to $0$. Hence $\xst\to1$, $\xst'(t)=\int_t^\infty k\xst$, and $t|\xst'(t)|\le\|\xst\|_\infty\rho(t)\to0$.
+
+For any solution, $|x(t)|\le|x(0)|+|x'(0)|t+\int_0^t(t-\tau)k|x|$. So $\phi=|x|/(1+t)$ satisfies $\phi(t)\le C+\int_0^t(1+\tau)k(\tau)\phi(\tau)\,d\tau$, and Gronwall's inequality gives $\phi\le C\exp\int_0^\infty(1+\tau)k<\infty$. Hence $\int^\infty k|x|<\infty$, and $x'(t)=x'(0)-\int_0^tkx$ converges. The Wronskian $W=\xst x'-\xst'x$ is constant and equals $v$ at $t=0$. As $t\to\infty$, $\xst x'\to\lim x'$ and $|\xst'x|\le C(1+t)|\xst'(t)|\to0$, so $x'\to v$. If $\int t^2k<\infty$, then $|x'(\tau)-v|\le\int_\tau^\infty k|x|\le C\int_\tau^\infty(1+\sigma)k(\sigma)\,d\sigma$ is integrable, so $x-vt$ converges. If $v=0$ the Wronskian of $x$ and $\xst$ vanishes and $x=c\,\xst$; if $v\ne0$ then $|x|\to\infty$. A solution with $x\to1$ is therefore bounded, hence equal to $c\,\xst$ with $c=1$, which proves uniqueness.
+\end{proof}
+
+The next observation, made at every zero of $\xst$, contains the sign check that the threshold argument needs.
+
+\begin{lemma}[behaviour at a zero of $\xst$]\label{lem:sign}
+Let $x$ be a solution that is not a multiple of $\xst$, so that $v\ne0$, and put $y=x/\xst$ wherever $\xst\neq0$. Then $y'=v/\xst^2$, so $y$ is strictly monotone in the direction of $\sgn v$ on every interval where $\xst\neq0$. At every zero $\tau$ of $\xst$,
+\[
+v=-\xst'(\tau)\,x(\tau),\qquad\text{so } x(\tau)\ne0,\quad y(t)\to-\sgn(v)\cdot\infty\ (t\downarrow\tau),\quad y(t)\to+\sgn(v)\cdot\infty\ (t\uparrow\tau).
+\]
+\end{lemma}
+
+\begin{proof}
+Here $y'=(\xst x'-\xst'x)/\xst^2=v/\xst^2$. At a zero $\tau$, $\xst'(\tau)\ne0$ by uniqueness for the ODE, and evaluating the constant Wronskian at $\tau$ gives $v=-\xst'(\tau)x(\tau)$. Just to the right of $\tau$, $\xst$ has the sign $\sigma$ of $\xst'(\tau)$, while $x(\tau)=-v/\xst'(\tau)$ has sign $-\sgn(v)\,\sigma$. So $y\to-\sgn(v)\cdot\infty$ as $t\downarrow\tau$. To the left of $\tau$, $\xst$ has sign $-\sigma$, so $y\to+\sgn(v)\cdot\infty$ as $t\uparrow\tau$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}]
+On $(\tst,\infty)$, $\xst>0$, since it has no zero there and tends to $1$. Hence $\xst'(\tst)>0$, and Lemma~\ref{lem:sign} at $\tau=\tst$ gives $\sgn x(\tst)=-\sgn v$. This is the sign check: on $(\tst,\infty)$ the quotient $y$ runs strictly monotonically from $-\sgn(v)\cdot\infty$ (as $t\downarrow\tst$) to $+\sgn(v)\cdot\infty$ (as $t\to\infty$, because $x'\to v\ne0$ and $\xst\to1$). So $x$ has exactly one zero $\tau_1$ in $(\tst,\infty)$. For $t>\tau_1$, $x$ has the sign of $v$ and $x''=-kx$ the opposite sign, so $x'$ moves monotonically to its limit $v$. Hence $\sgn x'=\sgn v$ and $|x'|>|v|$, so $x$ is strictly monotone and $|x(t)|\ge|v|(t-\tau_1)$.
+
+Now let $\tau$ be a zero of a nontrivial solution $x$. If $\tau>\tst$, then $x$ is not a multiple of $\xst$ (which has no zero there), so $\tau=\tau_1$ is its last zero. If $\tau=\tst$, then $x(\tst)=0$ forces $v=0$ by Lemma~\ref{lem:sign}, so $x$ is a multiple of $\xst$, whose last zero is $\tst$. If $\tau<\tst$, then either $x$ is a multiple of $\xst$, which vanishes again at $\tst$, or $x$ vanishes again at $\tau_1>\tst$; either way $\tau$ is not last.
+
+For the bound: on $(\tst,\infty)$, $\xst''=-k\xst<0$ and $\xst'\to0$, so $\xst'>0$ and $0<\xst<1$. Evaluating \eqref{eq:volterra} at $\tst$ gives $1=\int_{\tst}^\infty(\tau-\tst)k\,\xst\,d\tau<I(\tst)$, where $I(t)=\int_t^\infty(\tau-t)k(\tau)\,d\tau$. Since $I$ is continuous and strictly decreasing, with $I(t)\to0$ as $t\to\infty$ and $I(\tst)>1$, the root $\tKT$ of $I=1$ exists and satisfies $\tst<\tKT$. Finally, if $T<\tst$, pick $\tau\in(T,\tst)$ and take the solution with $x(\tau)=0$, $x'(\tau)=1$. Its zero $\tau$ comes after $T$ and is not last, so the property fails for $T$. It holds for $T\ge\tst$ by what was just shown.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Let $0<\tau_1<\dots<\tau_{N_\star}=\tst$ be the zeros of $\xst$. By Lemma~\ref{lem:sign}, on each interval $(\tau_i,\tau_{i+1})$ the quotient $y$ runs monotonically from $-\sgn(v)\cdot\infty$ to $+\sgn(v)\cdot\infty$, so $x$ has exactly one zero there; this gives $N_\star-1$ zeros. Theorem~\ref{thm:threshold} gives one more in $(\tst,\infty)$. On $[0,\tau_1)$, $y$ moves monotonically from $y(0)=\alpha/\xst(0)$ toward $+\sgn(v)\cdot\infty$, so $x$ vanishes in $(0,\tau_1)$ exactly when $\alpha/\xst(0)$ and $v$ have opposite signs, that is, when $\alpha v\xst(0)<0$. If $N_\star=0$ the same argument on $(0,\infty)$ leaves only this indicator. If $\xst(0)=0$ and $N_\star\ge1$, then $0$ and $\tau_1$ are consecutive zeros of $\xst$, and the interval between them contributes exactly one zero. If $\xst(0)=0$ and $N_\star=0$, Lemma~\ref{lem:sign} at $\tau=0$ gives $y\to-\sgn(v)\cdot\infty$ as $t\downarrow0$, while $y\to+\sgn(v)\cdot\infty$ as $t\to\infty$; so $x$ has exactly one zero.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:principal}]
+Put $W=x_2x_1'-x_2'x_1$, so $W'=(k_2-k_1)x_1x_2$. Suppose $x_1$ has no zero in $(t_2,\infty)$. Then $x_1>0$ there, since it tends to $1$, and $x_1(t_2)\ge0$. Also $x_2>0$ on $(t_2,\infty)$ and $x_2'(t_2)>0$. So $W'<0$ on $(t_2,\infty)$, while $W\to0$ as $t\to\infty$ because $x_i\to1$ and $x_i'\to0$. Hence $W(t_2)>0$. But $W(t_2)=-x_2'(t_2)\,x_1(t_2)\le0$, a contradiction.
+\end{proof}
+
+\subsection{Comparison in the phase clock (Theorem~\ref{thm:comparison})}
+
+In the phase clock the last zero $\tst$ of $\xst$ becomes the \emph{smallest} zero $s_1=\Theta(\tst)$ of $u_\star=\omega^{1/2}\xst$ on $(0,\Theta_0)$. Near $s=0$, $u_\star>0$.
+
+\begin{lemma}[Wronskian at $s=0$]\label{lem:wronski}
+Assume (H) and (L), and let $v_\mu(s)=\sqrt s\,J_\mu(s)$ with $\mu\ge0$; if $\mu>0$, assume also $s^{\mu}q^{-1/2}\to0$. Then $W_\mu=u_\star\,\partial_sv_\mu-\partial_su_\star\,v_\mu\to0$ as $s\to0^+$.
+\end{lemma}
+
+\begin{proof}
+We have $\partial_su_\star=-\omega^{-1/2}\big(\xst'-(1+\xi)\xst/(2q)\big)$, and $s=q\omega$. Expanding $J_\mu(s)=\frac{(s/2)^\mu}{\Gamma(\mu+1)}(1+O(s^2))$ gives
+\[
+\frac{\Gamma(\mu+1)}{2^{-\mu}s^{\mu}}\,W_\mu=q^{-1/2}\Big[\big(\mu-\tfrac{\xi}{2}\big)\xst+q\,\xst'\Big]+O\Big(s^2\big[q^{-1/2}(1+|\xi|)\,|\xst|+q^{1/2}|\xst'|\big]\Big).
+\]
+Since $k$ is eventually decreasing, $|\xst'(t)|=|\int_t^\infty k\xst|\le C\,\omega\Theta=Cqk$, so $q^{1/2}|\xst'|\le Cq^{3/2}k\to0$. Moreover $q^{-1/2}\xi\to0$, $s\to0$, and $s^2q^{-1/2}=q^{3/2}k\to0$. So every term tends to zero, except possibly $\mu\,q^{-1/2}\xst$, which is multiplied by $s^\mu$ and tends to zero by the extra assumption when $\mu>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:comparison}]
+The function $v_0=\sqrt s\,J_0(s)$ solves $v''+Q_0v=0$ with $Q_0=1+1/(4s^2)$. It is positive on $(0,\jj)$ and vanishes at $\jj$, with $\partial_sv_0(\jj)=-\sqrt{\jj}\,J_1(\jj)<0$. Then $W_0'=(Q-Q_0)\,u_\star v_0$, and $Q-Q_0=-\mu_{\rm eff}^2/s^2$ has the sign of $(\sqrt q)''$.
+
+(i) Convex $\sqrt q$ means $Q\ge Q_0$ on $(0,\jj]$, which lies in $(0,\Theta_0)$ because $\Theta_0>\jj$. If $u_\star>0$ on $(0,\jj]$, then $W_0(\jj)\ge W_0(0^+)=0$ by Lemma~\ref{lem:wronski}. But $W_0(\jj)=u_\star(\jj)\,\partial_sv_0(\jj)<0$, a contradiction. So $s_1\le\jj$. If $s_1=\jj$, then $0=W_0(\jj)=\int_0^{\jj}(Q-Q_0)u_\star v_0\,ds$ forces $Q\equiv Q_0$.
+
+(ii) Suppose $s_1\le\jj$. On $(0,s_1)$ both $u_\star$ and $v_0$ are positive and $Q\le Q_0$, so $W_0(s_1)\le0$. Since $u_\star$ has a simple zero at $s_1$, $\partial_su_\star(s_1)<0$, so $W_0(s_1)=-\partial_su_\star(s_1)\,v_0(s_1)\ge0$. Hence $W_0(s_1)=0$, which forces $v_0(s_1)=0$, that is $s_1=\jj$, and $Q\equiv Q_0$.
+\end{proof}
+
+\subsection{The family $e^{-\eps t^p}$ (Corollary~\ref{cor:family}, Proposition~\ref{prop:twosided})}
+
+By \eqref{eq:family} and Lemma~\ref{lem:clock}, a short computation gives $s\,\xi_s=-\nu\,[\nu(1-a)/z+\nu-1]$. Hence
+\begin{equation}\label{eq:D}
+4\mu_{\rm eff}^2=D(z):=1-\nu(z)^2\Big(1+\frac{2(1-a)}{z}\Big).
+\end{equation}
+Condition (L) holds: $\xi\sim(a-1)/z$, $q\sim Kz^{a-1}$ and $k=e^{-2z}$. For $p<1$ we also have $q\to\infty$, so $s^\mu q^{-1/2}\to0$.
+
+\begin{lemma}[two representations of $\nu$]\label{lem:nu}
+Let $V\sim\mathrm{Exp}(1)$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\nu(z)=\E\big[(1+V/z)^{a-1}\big]$ for all $a>0$.
+\item If $0<a<1$ and $b=1-a$, then $\nu(z)=\E\big[z/(z+T)\big]$ with $T\sim\mathrm{Gamma}(b,1)$.
+\item If $0<a<1$, then $\nu(z)>(1+1/z)^{-b}$ and
+\[
+\nu(z)>G(z):=\frac{z\,(z+b+2)}{z^2+2(b+1)z+b(b+1)}.
+\]
+\item If $a>1$ and $c=a-1$, then $1+c/z-c(1-c)_+/z^2\le\nu(z)$, and $\nu(z)<z/(z-c)$ for $z>c$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Substitute $u=z+v$ in $\Gamma(a,z)=\int_z^\infty u^{a-1}e^{-u}\,du$.
+
+(b) Insert $u^{-b}=\Gamma(b)^{-1}\int_0^\infty\sigma^{b-1}e^{-u\sigma}d\sigma$ into $\Gamma(a,z)$, integrate over $u$, and set $\sigma=t/z$. This gives $\nu(z)=\Gamma(b)^{-1}\int_0^\infty t^{b-1}e^{-t}\,\frac{z}{z+t}\,dt$.
+
+(c) The first bound is Jensen's inequality in (a), since $v\mapsto(1+v/z)^{-b}$ is strictly convex and $\E V=1$. For the second, let $\pi(t)=t^2-2(b+1)t+b(b+1)$, the monic orthogonal polynomial of degree 2 for the Gamma$(b,1)$ law, so that $\E\pi(T)=\E\,T\pi(T)=0$. Put
+\[
+R(t)=\frac{z\,\pi(t)^2}{\pi(-z)^2\,(z+t)}\ \ge0,\qquad \pi(-z)=z^2+2(b+1)z+b(b+1)>0 .
+\]
+The difference $H(t)=z/(z+t)-R(t)$ is a polynomial in $t$ of degree~3, because $\pi(-z)^2-\pi(t)^2$ vanishes at $t=-z$. Its expectation involves only $\E T=b$, $\E T^2=b(b+1)$ and $\E T^3=b(b+1)(b+2)$, and a direct computation gives $\E H(T)=G(z)$. So $\nu-G=\E R(T)>0$. This is the error formula of two-point Gauss quadrature \cite{Gautschi}, and $G$ is the corresponding Pad\'e approximant.
+
+(d) The upper bound follows from $(1+x)^c<e^{cx}$ for $x>0$ and $\E e^{cV/z}=z/(z-c)$. The lower bound follows from $(1+x)^c\ge1+cx-\tfrac12c(1-c)_+x^2$ for $x\ge0$ (Bernoulli's inequality for $c\ge1$, Taylor's theorem with a positive third derivative for $0<c<1$), together with $\E V=1$ and $\E V^2=2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:family}]
+(i) $a>1$, $c=a-1$. If $z\le2c$, then $1-2c/z\le0$ and $D\ge1$. If $z>2c$, Lemma~\ref{lem:nu}(d) gives $\nu^2(1-2c/z)<(1-2c/z)/(1-c/z)^2<1$. So $D>0$ everywhere, $\sqrt q$ is strictly concave, and Theorem~\ref{thm:comparison}(ii) applies.
+
+(ii) $\xi\equiv0$ and $\xst=J_0(\Theta)$.
+
+(iii) $\tfrac12\le a<1$, so $r=2b\in(0,1]$. By Lemma~\ref{lem:nu}(c) and Bernoulli's inequality $(1+x)^r\le1+rx$,
+\[
+\nu^2\big(1+\tfrac{2b}{z}\big)>\big(1+\tfrac1z\big)^{-2b}\big(1+\tfrac{2b}{z}\big)\ge1 .
+\]
+So $D<0$ everywhere, $\sqrt q$ is strictly convex, and Theorem~\ref{thm:comparison}(i) applies.
+
+(iv) $0<a<\tfrac12$, so $b\in(\tfrac12,1)$. By Lemma~\ref{lem:nu}(c), $D<1-G^2(1+2b/z)$. A direct expansion gives the identity
+\[
+z(z+b+2)^2(z+2b)-\big(z^2+2(b+1)z+b(b+1)\big)^2=b\,\Delta_b(z),\qquad \Delta_b(z)=(2-b)z^2+2(2-b^2)z-b(1+b)^2 .
+\]
+Hence $G^2(1+2b/z)\ge1$, and so $D<0$, for $z\ge z_1(b)$, the positive root of $\Delta_b$. The bound $z_1<\sqrt5-1$ holds because $\Delta_b(z)$ is increasing in $z>0$ and decreasing in $b$, with $\Delta_1(\sqrt5-1)=0$. If $K\Gamma(a,z_1)\ge\jj$, then $\{\Theta\le\jj\}=\{z\ge z_j\}$ with $z_j\ge z_1$, so $\sqrt q$ is convex there and $\Theta_0>\jj$. Theorem~\ref{thm:comparison}(i) applies. Solving $a(2/\eps)^a\Gamma(a,z_1)\ge\jj$ for $\eps$ gives $\eps_p$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:twosided}]
+Put $w=1/z$, $d=c(1-c)_+$ and $L=1+cw-dw^2$. For $w\le1$, $L\ge1$: this is clear if $d=0$, and otherwise $cw-c(1-c)w^2=cw(1-(1-c)w)\ge c^2w$. Lemma~\ref{lem:nu}(d) gives $\nu\ge L\ge1$, and $1-2cw>0$ for $z>2c$. Hence
+\[
+D\le1-L^2(1-2cw)=B(z)-d\,w^3\big(2c+4c^2w+dw-2cdw^2\big)\le B(z),
+\]
+because $2cdw^2<dw$ when $w<1/(2c)$. Positivity is part (i) of Corollary~\ref{cor:family}. For the consequence, $B$ is decreasing, so on $\{\Theta\le j_{\bar\mu,1}\}=\{z\ge\bar z\}$ we have $\mu_{\rm eff}^2\le B(\bar z)/4\le\bar\mu^2$. Thus $Q\ge1+(1/4-\bar\mu^2)/s^2$, the coefficient for $v_{\bar\mu}=\sqrt sJ_{\bar\mu}$. The proof of Theorem~\ref{thm:comparison}(i), with $v_{\bar\mu}$ and $j_{\bar\mu,1}$ in place of $v_0$ and $\jj$ and with Lemma~\ref{lem:wronski} for $\mu=\bar\mu$, gives $s_1\le j_{\bar\mu,1}$.
+\end{proof}
+
+\subsection{Dependence on $p$, and systems (Theorems~\ref{thm:p}, \ref{thm:systems})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:p}]
+(a) With $a=1/p$, $\frac{d}{da}\ln\Theta_0=\psi(1+a)+\ln(2/\eps)>\psi(1)+\ln(2/\eps)=\ln\big(2e^{-\gamma}/\eps\big)>0$, because the digamma function $\psi$ is increasing; and $a$ decreases as $p$ increases. (b) For $t>1$, $t^{p_1}<t^{p_2}$, so $k_{p_1}>k_{p_2}$ on $(1,\infty)$. Apply Lemma~\ref{lem:principal} with $T=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:systems}]
+Projecting onto the eigenvectors decouples the system. Theorem~\ref{thm:bounded} applied to each mode gives the bounded solutions and the escape velocities. Substituting $\tau=\sqrt{\lambda_i}\,t$ turns $y''+\lambda_ie^{-\eps t^p}y=0$ into the scalar aging spring with $\eps_i=\eps\lambda_i^{-p/2}$. The coupling is unchanged because $q=\Theta/\omega$ is invariant under $k\mapsto\lambda k$. The last claim is Lemma~\ref{lem:principal} with $k_1=\lambda_ik$, $k_2=\lambda_jk$ and $T=0$.
+\end{proof}
+
+\subsection{Derivation of the formal results}\label{sec:derivations}
+
+For constant coupling $\xi\equiv2\mu$ the bounded solution is $x^{(0)}=\Gamma(1+\mu)(s/2)^{-\mu}J_\mu(s)$, which gives $\ln c=\ln\Gamma(1+\mu)+\gamma\mu-i\pi\mu/2$ exactly. Write $\xi=2\mu+\delta\xi(s)$. Variation of constants in Lemma~\ref{lem:clock}(a) gives the first-order change of the oscillatory part,
+\[
+\delta x(s)=\Gamma(1+\mu)\Big(\frac s2\Big)^{-\mu}\,\frac\pi2\int_0^s\delta\xi(\sigma)\,J_{\mu+1}(\sigma)\big[J_\mu(\sigma)Y_\mu(s)-Y_\mu(\sigma)J_\mu(s)\big]\,d\sigma ,
+\]
+so $c$ responds to $\delta\xi$ through the kernel $J_{\mu+1}(Y_\mu+iJ_\mu)$. Its Mellin transform follows from the Weber--Schafheitlin integral \cite{Watson},
+\[
+\int_0^\infty J_{\mu+1}J_\mu\,s^{-\lambda}ds=\frac{\Gamma(1+\lambda)\,\Gamma(1+\mu-\lambda/2)}{2^{\lambda+1}\Gamma(1+\lambda/2)^2\,\Gamma(1+\mu+\lambda/2)},
+\]
+with the $Y_\mu$ part equal to $\cot(\pi\lambda/2)$ times the same. Expanding $\delta\xi$ in powers of $\ln(s/s_c)$ turns $\lambda$-derivatives at $\lambda=0$ into the coefficients of \eqref{eq:resum}. The pole at $\lambda=0$ is the anomalous dimension of the amplitude, and it is absorbed exactly by the factor $\omega^{-1/2}$. At $\mu=0$ the log-moment vanishes at $s_c=2e^{-\gamma}$, which is why that scale is used. The exact solution of the linearly running problem in Section~\ref{sec:kappa} confirms the terms in $\xi_c'$ and $\xi_c\xi_c'$ independently.
+
+Formula~\ref{f:A} is the same calculation for the first zero: to first order the zero of $J_0$ moves by $\frac{\pi}{2}\frac{Y_0(\jj)}{J_1(\jj)}\int_0^{\jj}J_0J_1\,\delta\xi\,ds$. Formulas~\ref{f:B} and~\ref{f:C} follow by continuing the oscillatory form of $\xst$ from $1\ll\Theta\ll\Theta_0$ to $t=0$. The reflection $R$ is the first Born term of the WKB solution, computed with $\omega\approx1$ and $\Theta_0-\Theta\approx t$.
+
+\subsection{Derivation of the four-loop coefficient}\label{sec:kappa}
+
+Take the linearly running coupling $\xi=\eps\ln(s/s_c)$, for which $\xi_c=0$, $\xi_c'=\eps$ and $\xi_c''=0$. By \eqref{eq:threeloop} and \eqref{eq:resum}, $\ln c=-\frac{\pi^2}{48}\eps+\kappa\eps^2+O(\eps^3)$, so $\kappa$ is the $\eps^2$ coefficient of $\ln c$ for this coupling. We compute it exactly.
+
+\emph{Mellin form.} Let $x$ be the bounded solution with $x(0)=1$, expanded in powers of $\eps$, and let $M(u)=\int_0^\infty s^{u-1}x(s)\,ds$. With $\vartheta=s\,d/ds$, Lemma~\ref{lem:clock}(a) reads $\vartheta^2x+\xi\,\vartheta x+s^2x=0$. Multiplication by $\ln s$ acts on Mellin transforms as $d/du$, so
+\[
+u^2M(u)+M(u+2)=\eps\big[(uM)'(u)-uM(u)\ln s_c\big].
+\]
+At $\eps=0$, $x=J_0$ and $M_0(u)=2^{u-1}\Gamma(u/2)/\Gamma(1-u/2)$, which satisfies $M_0(u+2)=-u^2M_0(u)$. Put $u=2w$ and $M=M_0e^A$. Then
+\begin{equation}\label{eq:mellin}
+A(w)-A(w+1)=-\ln\Big[1-\frac{\eps}{4w}\big(A'(w)+E(w)\big)\Big],\qquad E(w)=\psi(1+w)+\psi(1-w)+2\gamma,
+\end{equation}
+where $E=\frac{d}{dw}\ln\big(2wM_0(2w)\big)-2\ln s_c$.
+
+\emph{Uniqueness.} Because $x(0)=1$, $M$ has a simple pole with residue $1$ at $u=0$, as $M_0$ does, and $M$ is analytic for $\operatorname{Re}u>0$. So each coefficient $A_n$ of $A=\sum_n\eps^nA_n$ is analytic at $w=0$, vanishes there, and is singular only at nonzero integers. We assume, as the matching below indicates, that $A_n$ grows at most like a power of $\ln|w|$ as $\operatorname{Im}w\to\pm\infty$. These properties fix $A_n$: two solutions of the same equation differ by a function of period $1$ that is analytic at $0$, hence entire; slow growth makes it constant, and the constant is $0$.
+
+\emph{Matching.} For large $s$ the inverse Mellin integral is dominated by $u\approx\pm is$, where $M_0$ alone produces the two exponentials in $J_0(s)\sim\sqrt{2/(\pi s)}\cos(s-\pi/4)$. Since $A$ varies slowly, $x(s)\approx\operatorname{Re}\big[e^{A(-is/2)}\sqrt{2/(\pi s)}\,e^{i(s-\pi/4)}\big]$. For this coupling $d\ln q/ds=-\xi/s$ gives $\sqrt{2/(\pi q_c)}\,\omega^{-1/2}=\sqrt{2/(\pi s)}\,e^{-\eps\ln^2(s/s_c)/4}$, and comparison with the oscillatory form of Section~\ref{sec:formal} gives
+\begin{equation}\label{eq:lncA}
+\ln c=\lim_{s\to\infty}\Big[A(-is/2)+\frac\eps4\ln^2\frac{s}{s_c}\Big].
+\end{equation}
+
+\emph{First order.} At $O(\eps)$, \eqref{eq:mellin} reads $A_1(w)-A_1(w+1)=E(w)/(4w)$. Let $\Psi=\psi+\gamma$. The identities $\Psi(w+1)=\Psi(w)+1/w$ and $\Psi(-w)=\Psi(1-w)+1/w$ show that
+\[
+A_1(w)=\tfrac14\big[\zeta(2)-\Psi(w)\Psi(1-w)\big]
+\]
+is a solution. It is analytic at $0$, where $\Psi(w)\Psi(1-w)=\zeta(2)+\zeta(3)w+O(w^2)$, so it is the solution. As $w=-is/2\to-i\infty$, $\Psi(w)\Psi(1-w)=\ln^2(s/s_c)+\pi^2/4+o(1)$, and \eqref{eq:lncA} gives $\ln c=-\pi^2\eps/48+O(\eps^2)$. This is the coefficient of $\xi_c'$ in \eqref{eq:threeloop}, and it has no imaginary part, as the choice of $s_c$ requires.
+
+\emph{Second order.} At $O(\eps^2)$, \eqref{eq:mellin} reads
+\[
+A_2(w)-A_2(w+1)=\frac{A_1'(w)}{4w}+\frac{E(w)^2}{32w^2}.
+\]
+Let $\chi=\pi\cot\pi w$ and $S=\pi^2/\sin^2\pi w=\pi^2+\chi^2$. Both have period $1$, and $\Psi(1-w)=\Psi(w)+\chi$, $E=2\Psi+1/w+\chi$ and $\chi'=-S$. The right side is then
+\[
+S\Big(\frac{\Psi}{16w}+\frac{1}{32w^2}\Big)+g_0(w)+\chi(w)\,g_1(w),
+\]
+where
+\[
+g_0=\frac{(2\Psi+1/w)^2-\pi^2}{32w^2}-\frac{\Psi\psi'}{8w},\qquad
+g_1=\frac{2\Psi+1/w-w\psi'}{16w^2}.
+\]
+The function $-\Psi^2/32$ solves the equation with right side $\Psi/(16w)+1/(32w^2)$, and $g_0,g_1=O(w^{-2}\ln^2w)$. So
+\[
+F(w)=-\frac{S\,\Psi^2}{32}+\sum_{k\ge0}g_0(w+k)+\chi(w)\sum_{k\ge0}g_1(w+k)
+\]
+is a solution, and $F\to0$ as $\operatorname{Im}w\to-\infty$. Expand $F$ at $w=0$ in zeta values, using $\Psi(w)=-1/w+\sum_{n\ge2}(-1)^n\zeta(n)\,w^{n-1}$ and the similar series for $\psi'$, $\chi$ and~$S$. The coefficients of $w^{-4}$, $w^{-3}$ and $w^{-2}$ cancel identically, the residue is $R_1-\zeta(3)/16$, and the constant term is $F(0)=R_0+R_1'+\big(6\zeta(4)-\zeta(2)^2\big)/32$, where
+\[
+R_0=\sum_{k\ge1}g_0(k),\qquad R_1=\sum_{k\ge1}g_1(k),\qquad R_1'=\sum_{k\ge1}g_1'(k).
+\]
+
+\emph{The sums.} Since $\Psi(k)=\sum_{j<k}j^{-1}$, $\psi'(k)=\sum_{j\ge k}j^{-2}$ and $\psi''(k)=-2\sum_{j\ge k}j^{-3}$, the three sums are combinations of multiple zeta values $\zeta(s_1,\dots,s_r)=\sum_{n_1>\cdots>n_r\ge1}n_1^{-s_1}\cdots n_r^{-s_r}$:
+\begin{align*}
+R_1&=\tfrac1{16}\,\zeta(2,1),\qquad R_1'=\tfrac3{16}\,\zeta(2,2)-\tfrac18\,\zeta(3,1)+\tfrac18\,\zeta(4),\\
+R_0&=\tfrac1{32}\big[4\zeta(2,1,1)+4\zeta(2,2)+\zeta(4)-\pi^2\zeta(2)\big].
+\end{align*}
+The classical evaluations $\zeta(2,1)=\zeta(3)$, $\zeta(3,1)=\tfrac14\zeta(4)$, $\zeta(2,2)=\tfrac34\zeta(4)$ and $\zeta(2,1,1)=\zeta(4)$, with $\zeta(2)^2=\tfrac52\zeta(4)$ \cite{BBB,FS}, give $R_1=\zeta(3)/16$, $R_0=-\tfrac7{32}\zeta(4)$ and $R_1'=\tfrac{15}{64}\zeta(4)$. So $F$ has no pole at $0$, and $A_2=F-F(0)$ by uniqueness. Since $F\to0$, \eqref{eq:lncA} gives
+\[
+\kappa=\lim_{w\to-i\infty}A_2(w)=-F(0)=-\Big(-\frac{7}{32}+\frac{15}{64}+\frac{7}{64}\Big)\zeta(4)=-\frac{\zeta(4)}{8}.
+\]
+
+\emph{Checks.} Repeating the calculation with $\xi=\eps\ln s$, for which $\xi_c=\eps\ln s_c$, gives the $\eps^2$ coefficient $\frac{\pi^2}{48}\ln^2s_c-\frac{i\pi^3}{48}\ln s_c-\frac{\zeta(4)}8$, whose first two terms are the $\xi_c^2$ and $\xi_c\xi_c'$ terms of \eqref{eq:threeloop}. The functions $A_1$ and $A_2=F-F(0)$ satisfy \eqref{eq:mellin} to working precision. At $u=-1$ and $u=-3/2$, where the Mellin integrals converge absolutely, $M_0\big(1+\eps A_1+\eps^2(A_2+\tfrac12A_1^2)\big)$ reproduces the Mellin transforms of the first two terms of $x$, computed by integrating the differential equation, to relative accuracy $4\times10^{-8}$. The three sums were also evaluated numerically to 25 digits. Scripts for these checks are included with the source.
+
+\section{Caveats and open problems}\label{sec:caveats}
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Formal versus proved.} Formulas~\ref{f:A}--\ref{f:C} and the loop expansion have no proved error bounds. Their errors fall by one power of $\xi_c$ per order (Figure~\ref{fig:numerics}b). Since $\xi_c\approx(1/p-1)/\ln\Theta_0$, convergence in $\eps$ is only logarithmic: for $p=1.5$, Formula~\ref{f:C} with the one-loop value $c=e^{-i\pi\xi_c/4}$ errs by 1.9\% at $\eps=0.05$ and by 0.13\% at $\eps=10^{-5}$. The natural route to rigorous bounds is Olver's WKB error control \cite{Olver} combined with the comparison theorems of Section~\ref{sec:rig}.
+\item \textbf{Formula~\ref{f:B} can be off by one.} When the fractional part of $(\Theta_0-\varphi_c)/\pi+\tfrac14$ lies within the phase error of an integer, the count can be wrong. An independent check found such windows next to every jump of $N_\star$, covering $0.1$--$0.3\%$ of the $\eps$-range. Examples: $p=1.5$, $\eps=0.04296052$ has $N_\star=4$ while the formula gives 3; even $p=1$, $\eps=0.0499290184$ is miscounted by the formula, whereas the exact count there is $\#\{k:j_{0,k}<2/\eps\}$. On a regular grid of 51 parameter pairs the formula was always right.
+\item \textbf{Endpoint corrections.} Only the first-order reflection $R$ is included. For $p\ge1$ the $O(\Theta_0^{-1})$ phase corrections are of the same size and are not derived for general $p$; this is the residual $0.14$--$0.31\%$ in Table~\ref{tab:verify}.
+\item \textbf{Four loops and beyond.} The value $\kappa=-\zeta(4)/8$ is now derived (Section~\ref{sec:kappa}), but the derivation is formal in two places: the growth bound on $A_n$ that gives uniqueness is assumed, and the saddle-point matching \eqref{eq:lncA} carries no error estimate. Both steps are confirmed numerically: the constructed solution matches the Born terms to $4\times10^{-8}$, and the result matches the fits to six digits. Higher two-gradient terms such as $\xi_c\xi_c'^2$ follow from the same equation but have not been computed. Whether uniform weight persists to all orders, and whether the loop series converges, are open.
+\item \textbf{Corollary~\ref{cor:family}(iv) is conservative.} The thresholds $\eps_p$ come from the two-point Gauss bound for $\nu$. Numerically, $D>0$ only in a thin layer $z<z_0(p)$ ($z_0=0.0033$ for $p=3$, $0.019$ for $p=4$, $0.11$ for $p=10$), and the conclusion $\Theta(\tst)<\jj$ held for every $\eps$ tested at which $\xst$ has a zero, up to $p=20$. Gauss rules with more nodes give sharper lower bounds by the same argument and would lower the thresholds.
+\item \textbf{Theorem~\ref{thm:p}(b)} needs $\tst(p_2)\ge1$, because the ordering of the stiffnesses reverses for $t<1$. We do not know whether the conclusion can fail when $\tst(p_2)<1$.
+\item \textbf{Systems.} Theorem~\ref{thm:systems} covers a constant symmetric $M$. A time-dependent, non-commuting $M(t)$ is open.
+\item \textbf{Theorem~\ref{thm:bounded}} gives $x'\to v$ under (H) alone; the stronger $x=vt+b+o(1)$ needs $\int t^2k<\infty$, which holds for the whole family.
+\end{enumerate}
+
+\paragraph{Acknowledgements.} I thank a referee for a careful reading. Their comments led to the explicit sign check (Lemma~\ref{lem:sign}) in the proof of Theorem~\ref{thm:threshold}, to the classical framing of Theorems~\ref{thm:bounded}--\ref{thm:count}, and to clearer notation. Their question about the $p>2$ layer led to Lemma~\ref{lem:nu}(c) and Corollary~\ref{cor:family}(iv), and their suggestion to derive the four-loop coefficient led to Section~\ref{sec:kappa}.
+
+\begin{thebibliography}{99}\small
+\bibitem{BBB} J.~M. Borwein, D.~M. Bradley and D.~J. Broadhurst, Evaluations of $k$-fold Euler/Zagier sums: a compendium of results for arbitrary $k$, \emph{Electron. J. Combin.} 4(2) (1997) \#R5.
+\bibitem{CW} H.~Cheng and T.~T. Wu, An aging spring, \emph{Stud. Appl. Math.} 49 (1970) 183--185.
+\bibitem{CGO} L.-Y. Chen, N.~Goldenfeld and Y.~Oono, Renormalization group and singular perturbations: multiple scales, boundary layers, and reductive perturbation theory, \emph{Phys. Rev. E} 54 (1996) 376--394.
+\bibitem{FS} P.~Flajolet and B.~Salvy, Euler sums and contour integral representations, \emph{Experiment. Math.} 7 (1998) 15--35.
+\bibitem{Gautschi} W.~Gautschi, \emph{Orthogonal Polynomials: Computation and Approximation}, Oxford University Press, 2004.
+\bibitem{GF} G.~F. Gribakin and V.~V. Flambaum, Calculation of the scattering length in atomic collisions using the semiclassical approximation, \emph{Phys. Rev. A} 48 (1993) 546--553.
+\bibitem{Hartman} P.~Hartman, \emph{Ordinary Differential Equations}, 2nd ed., SIAM Classics in Applied Mathematics 38, 2002, Chapter~XI.
+\bibitem{KT} E.~V. Krisner and W.~C. Troy, New insights into the behavior of the classic aging spring problem, \emph{Discrete Contin. Dyn. Syst.} 46 (2026) 331--347, doi:10.3934/dcds.2025102.
+\bibitem{LM} W.~Leighton and M.~Morse, Singular quadratic functionals, \emph{Trans. Amer. Math. Soc.} 40 (1936) 252--286.
+\bibitem{Olver} F.~W.~J. Olver, \emph{Asymptotics and Special Functions}, Academic Press, 1974.
+\bibitem{Watson} G.~N. Watson, \emph{A Treatise on the Theory of Bessel Functions}, 2nd ed., Cambridge University Press, 1944.
+\end{thebibliography}
+
+\end{document}
